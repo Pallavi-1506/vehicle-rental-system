@@ -9,7 +9,10 @@ const Home = () => {
   const [featuredVehicles, setFeaturedVehicles] = useState([]);
 
   useEffect(() => {
-    getVehicles().then(data => setFeaturedVehicles(data.slice(0, 3)));
+    getVehicles().then(data => {
+      const availableCars = data.filter(v => v.status === 'Available');
+      setFeaturedVehicles(availableCars.slice(0, 3));
+    });
   }, []);
 
   return (
@@ -30,6 +33,7 @@ const Home = () => {
           </div>
         </div>
         <div className="hero-overlay"></div>
+        <div className="hero-background" style={{ backgroundImage: "url('/hero_car_bg.png')" }}></div>
       </section>
 
       {/* Featured Vehicles Section */}

@@ -30,10 +30,12 @@ const Navbar = () => {
         <div className="navbar-links desktop-only">
           <Link to="/" className={`nav-link ${location.pathname === '/' ? 'active' : ''}`}>Home</Link>
           <Link to="/fleet" className={`nav-link ${location.pathname === '/fleet' ? 'active' : ''}`}>Our Fleet</Link>
+          <Link to="/login" className={`nav-link ${location.pathname === '/login' ? 'active' : ''}`}>Find Booking</Link>
           <Link to="/dashboard" className="nav-link profile-link">
             <User size={18} />
             Dashboard
           </Link>
+          <Link to="/admin" className={`nav-link ${location.pathname.startsWith('/admin') ? 'active' : ''}`}>Admin</Link>
         </div>
 
         {/* Mobile Toggle */}
@@ -49,7 +51,9 @@ const Navbar = () => {
           <div className="mobile-menu glass-panel">
             <Link to="/" className="nav-link" onClick={closeMenu}>Home</Link>
             <Link to="/fleet" className="nav-link" onClick={closeMenu}>Our Fleet</Link>
+            <Link to="/login" className="nav-link" onClick={closeMenu}>Find Booking</Link>
             <Link to="/dashboard" className="nav-link" onClick={closeMenu}>Dashboard</Link>
+            <Link to="/admin" className="nav-link" onClick={closeMenu}>Admin Login</Link>
           </div>
         )}
       </div>

@@ -5,7 +5,7 @@ const mysql = require('mysql2');
 const pool = mysql.createPool({
   host: process.env.DB_HOST || 'localhost',
   user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || '',
+  password: process.env.DB_PASSWORD || 'Pallavi*15*1',
   database: process.env.DB_NAME || 'vehicle_rental',
   waitForConnections: true,
   connectionLimit: 10,

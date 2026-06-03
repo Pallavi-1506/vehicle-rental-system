@@ -2,21 +2,38 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Fuel, Settings, Users } from 'lucide-react';
 import Button from '../Button';
+import { getVehicleImage } from '../../utils/imageMapper';
 import './VehicleCard.css';
 
 const VehicleCard = ({ vehicle }) => {
-  const { vehicle_id, brand, model, year, vehicle_type, rent_per_day, status, image } = vehicle;
+  const { vehicle_id, brand, model, year, vehicle_type, rent_per_day, status, image, available_from_date } = vehicle;
   
-  const isAvailable = status?.trim()?.toLowerCase() === 'available';
+  const isAvailable = status === 'Available';
 
-  // Fallback image if none provided
-  const imageUrl = image || `https://source.unsplash.com/800x600/?${brand},car,${model}`;
+  const getStatusClass = (currentStatus) => {
+    if (currentStatus === 'Available') return 'status-available';
+    if (currentStatus === 'Maintenance') return 'status-maintenance';
+    return 'status-rented';
+  };
+
+  // Use the reliable image mapper instead of broken source.unsplash API
+  const imageUrl = getVehicleImage(brand, vehicle_type, image);
+
+  const getButtonText = () => {
+    if (isAvailable) return 'Book Now';
+    if (status === 'Maintenance') return 'In Maintenance';
+    if (available_from_date) {
+      const date = new Date(available_from_date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+      return `Available ${date}`;
+    }
+    return 'Not Available';
+  };
 
   return (
     <div className="vehicle-card glass-panel">
       <div className="vehicle-image-container">
         <img src={imageUrl} alt={`${brand} ${model}`} className="vehicle-image" />
-        <div className={`status-badge ${isAvailable ? 'status-available' : 'status-rented'}`}>
+        <div className={`status-badge ${getStatusClass(status)}`}>
           {status}
         </div>
       </div>
@@ -46,15 +63,25 @@ const VehicleCard = ({ vehicle }) => {
         </div>
         
         <div className="vehicle-actions">
-          <Link to={`/book/${vehicle_id}`} className="full-width">
+          {isAvailable ? (
+            <Link to={`/book/${vehicle_id}`} className="full-width">
+              <Button 
+                variant="primary" 
+                className="full-width" 
+              >
+                Book Now
+              </Button>
+            </Link>
+          ) : (
             <Button 
-              variant="primary" 
+              variant="secondary" 
               className="full-width" 
-              disabled={!isAvailable}
+              disabled={true}
+              style={{opacity: 0.7}}
             >
-              {isAvailable ? 'Book Now' : 'Not Available'}
+              {getButtonText()}
             </Button>
-          </Link>
+          )}
         </div>
       </div>
     </div>
